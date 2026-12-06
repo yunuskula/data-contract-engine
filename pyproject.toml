@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "data-contract-engine"
+version = "1.0.0"
+description = "Directional compatibility proofs and verified JSON Lines migrations"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+contract-engine = "contract_engine.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["contract_engine"]
+
+[dependency-groups]
+dev = ["pytest>=8.3,<9", "hypothesis>=6.120,<7", "jsonschema>=4.23,<5", "ruff>=0.11,<1", "psutil>=6,<8"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100

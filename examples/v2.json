@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "state", "region", "version"],
+  "properties": {
+    "id": {"type": "integer", "minimum": 0},
+    "state": {"type": "string", "enum": ["queued", "ready"]},
+    "region": {"type": "string"},
+    "version": {"type": "integer", "minimum": 2, "maximum": 2}
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "control": "ignore-required-fields",
+    "test": "test_semantics.py::test_finite_model_all_pairs",
+    "baseline_exit": 0,
+    "mutant_exit": 1
+  },
+  {
+    "control": "treat-boolean-as-integer",
+    "test": "test_regressions.py::test_integer_excludes_boolean_and_preserves_large_values",
+    "baseline_exit": 0,
+    "mutant_exit": 1
+  },
+  {
+    "control": "drop-defaulted-fields",
+    "test": "test_publication.py::test_cli_roundtrip_and_empty_stream",
+    "baseline_exit": 0,
+    "mutant_exit": 1
+  },
+  {
+    "control": "invert-backward-direction",
+    "test": "test_publication.py::test_backward_and_forward_have_distinct_meanings",
+    "baseline_exit": 0,
+    "mutant_exit": 1
+  }
+]

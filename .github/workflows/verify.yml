@@ -1,0 +1,83 @@
+name: Verify and release
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: "3.11"}
+          - {os: windows-latest, python: "3.13"}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.9"
+      - run: uv sync --locked --python ${{ matrix.python }}
+      - run: uv run --no-sync python scripts/verify.py
+      - name: Replay calibrated regression controls
+        if: runner.os == 'Linux'
+        run: |
+          uv run --no-sync python scripts/calibrate.py --output "$RUNNER_TEMP/calibration.json"
+          diff -u results/calibration.json "$RUNNER_TEMP/calibration.json"
+
+  package:
+    runs-on: ubuntu-latest
+    needs: verify
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.9"
+      - run: uv build --python 3.12
+      - name: Smoke test the distribution outside the checkout
+        shell: bash
+        run: |
+          uv venv "$RUNNER_TEMP/wheel-env" --python 3.12
+          uv pip install --no-deps --python "$RUNNER_TEMP/wheel-env/bin/python" dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/wheel-env/bin/contract-engine" migrate \
+            "$GITHUB_WORKSPACE/examples/v1.json" "$GITHUB_WORKSPACE/examples/v2.json" \
+            "$GITHUB_WORKSPACE/examples/projection.json" "$GITHUB_WORKSPACE/examples/input.jsonl" migrated.jsonl
+          cmp migrated.jsonl "$GITHUB_WORKSPACE/examples/expected.jsonl"
+      - name: Compute checksums
+        run: cd dist && sha256sum *.whl *.tar.gz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distribution
+          path: dist/
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: distribution
+          path: dist
+      - name: Publish verified files for the package version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')
+          test "$GITHUB_REF_NAME" = "v$version"
+          (cd dist && sha256sum -c SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" \
+            --notes "Verified Python wheel and source distribution. File digests are in SHA256SUMS." dist/*

@@ -1,0 +1,8 @@
+{
+  "fields": {
+    "id": {"from": "sequence"},
+    "state": {"from": "phase", "map": {"q": "queued", "r": "ready"}},
+    "region": {"from": "zone", "ifMissing": "unknown"},
+    "version": {"literal": 2}
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "started_utc": "2026-12-06T01:04:07.765314+00:00",
+  "os": "Windows",
+  "os_release": "11",
+  "arch": "AMD64",
+  "python": "3.12.16",
+  "logical_cpus": 20,
+  "physical_memory_bytes": 34057175040,
+  "host_cpu_percent_before": 15.3,
+  "workloads": [
+    {
+      "rows": 100000,
+      "input_bytes": 4022214,
+      "input_sha256": "d46dc336be0016c1596175496f333fb85aa194e79bbb189fe61f131ee84f2e2d",
+      "reference_sha256": "a9e383145af4eaae870b86db8fe71f325d0698d8e604781880f46d7d17882b3f",
+      "samples": [
+        {
+          "trial": 1,
+          "elapsed_ns": 4064848500,
+          "sampled_peak_rss_bytes": 16678912,
+          "output_sha256": "a9e383145af4eaae870b86db8fe71f325d0698d8e604781880f46d7d17882b3f",
+          "output_bytes": 5838892,
+          "rows": 100000
+        },
+        {
+          "trial": 2,
+          "elapsed_ns": 3650258100,
+          "sampled_peak_rss_bytes": 16388096,
+          "output_sha256": "a9e383145af4eaae870b86db8fe71f325d0698d8e604781880f46d7d17882b3f",
+          "output_bytes": 5838892,
+          "rows": 100000
+        },
+        {
+          "trial": 3,
+          "elapsed_ns": 3947630900,
+          "sampled_peak_rss_bytes": 16363520,
+          "output_sha256": "a9e383145af4eaae870b86db8fe71f325d0698d8e604781880f46d7d17882b3f",
+          "output_bytes": 5838892,
+          "rows": 100000
+        }
+      ]
+    },
+    {
+      "rows": 1000000,
+      "input_bytes": 41222214,
+      "input_sha256": "64147b4eee1bf210c8d085e619b1c8fbd40fe85293532229229d7fc3e0fab198",
+      "reference_sha256": "565df8a2f6589fa41dae2e063bea375f74654b78060f70aa624d65292fdfb9d5",
+      "samples": [
+        {
+          "trial": 1,
+          "elapsed_ns": 35437100000,
+          "sampled_peak_rss_bytes": 23683072,
+          "output_sha256": "565df8a2f6589fa41dae2e063bea375f74654b78060f70aa624d65292fdfb9d5",
+          "output_bytes": 59388892,
+          "rows": 1000000
+        },
+        {
+          "trial": 2,
+          "elapsed_ns": 38169183500,
+          "sampled_peak_rss_bytes": 23166976,
+          "output_sha256": "565df8a2f6589fa41dae2e063bea375f74654b78060f70aa624d65292fdfb9d5",
+          "output_bytes": 59388892,
+          "rows": 1000000
+        },
+        {
+          "trial": 3,
+          "elapsed_ns": 36349812500,
+          "sampled_peak_rss_bytes": 18620416,
+          "output_sha256": "565df8a2f6589fa41dae2e063bea375f74654b78060f70aa624d65292fdfb9d5",
+          "output_bytes": 59388892,
+          "rows": 1000000
+        }
+      ]
+    }
+  ]
+}
